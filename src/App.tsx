@@ -268,7 +268,7 @@ function App() {
                 <img
                   alt="國高中學生一起專注討論課業"
                   className="hero-image"
-                  src="/images/students.jpg"
+                  src={`${import.meta.env.BASE_URL}images/students.jpg`}
                 />
               </div>
             </div>
@@ -327,7 +327,7 @@ function App() {
               <div className="one-image-frame">
                 <img
                   alt="老師與學生面對面進行個別教學"
-                  src="/images/one-on-one.jpg"
+                  src={`${import.meta.env.BASE_URL}images/one-on-one.jpg`}
                 />
               </div>
               <div className="image-number">1:1</div>
