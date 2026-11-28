@@ -1,2 +1,4 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
+# GitHub Pages copies these assets directly from source without LFS hydration.
 favicon.png -filter -diff -merge -text
+images/logo.png.png -filter -diff -merge -text
+images/one-on-one.jpg -filter -diff -merge -text
