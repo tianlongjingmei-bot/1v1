@@ -52,6 +52,7 @@ type FigmaSiteConfiguration = {
   title?: string
   description?: string
   language?: string
+  url?: string
   robots?: {
     index?: boolean
   }
@@ -59,7 +60,12 @@ type FigmaSiteConfiguration = {
     icon?: string
   }
   openGraph?: {
+    siteName?: string
+    locale?: string
     image?: string
+    imageAlt?: string
+    imageWidth?: number
+    imageHeight?: number
   }
   analytics?: {
     googleAnalyticsId?: string
@@ -92,7 +98,10 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   // Imported HTML keeps its own favicon. New Makes use PNG because Google Search does not
   // support SVG favicons, even though browsers do.
   const favicon = config.icons?.icon ?? '/favicon.png'
-  const socialImage = config.openGraph?.image ?? ''
+  const site = process.env.SITE_URL || config.url
+  const socialUrl = site ? new URL(site.replace(/\/?$/, '/')) : undefined
+  const openGraph = config.openGraph
+  const socialImage = openGraph?.image && socialUrl ? new URL(openGraph.image, socialUrl).href : openGraph?.image
   const language = sanitizeHtmlValue(config.language) || 'en'
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
   const headStart = config.customScripts?.headStart ?? ''
@@ -147,9 +156,20 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         if (description) {
           tags.push({ tag: 'meta', attrs: { property: 'og:description', content: description }, injectTo: 'head' })
         }
+        for (const [name, value] of Object.entries({
+          type: 'website',
+          url: socialUrl?.href,
+          site_name: openGraph?.siteName,
+          locale: openGraph?.locale,
+          image: socialImage,
+          'image:alt': socialImage ? openGraph?.imageAlt : undefined,
+          'image:width': socialImage ? openGraph?.imageWidth : undefined,
+          'image:height': socialImage ? openGraph?.imageHeight : undefined,
+        })) {
+          if (value) tags.push({ tag: 'meta', attrs: { property: `og:${name}`, content: String(value) }, injectTo: 'head' })
+        }
         if (socialImage) {
           tags.push(
-            { tag: 'meta', attrs: { property: 'og:image', content: socialImage }, injectTo: 'head' },
             { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
             { tag: 'meta', attrs: { name: 'twitter:image', content: socialImage }, injectTo: 'head' },
           )

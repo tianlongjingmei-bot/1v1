@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 const LINE_URL = 'https://line.me/ti/p/nzyn3LD2FN'
 const PHONE_URL = 'tel:0286615550'
@@ -110,7 +110,7 @@ function Icon({
 }
 
 const navItems = [
-  ['6大優勢對比', '#compare'],
+  ['六項教學比較', '#compare'],
   ['一對一教學', '#one-on-one'],
   ['國高中課程', '#courses'],
   ['常見問題', '#faq'],
@@ -184,237 +184,120 @@ const faqs = [
   },
 ]
 
-function Brand() {
+function Brand({ footer = false }: { footer?: boolean }) {
   return (
-    <a aria-label="景美天龍首頁" className="brand" href="#top">
-      <span className="brand-mark">天龍</span>
-      <span className="brand-copy">
-        <strong>景美天龍</strong>
-      </span>
+    <a className="brand" href="#top" aria-label="景美天龍首頁">
+      <img src={`${import.meta.env.BASE_URL}images/logo.png.png`} width={1414} height={2000} alt="景美天龍標誌" />
+      <span>{footer ? '天龍教育機構景美教室' : '景美天龍'}</span>
     </a>
   )
 }
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [openFaq, setOpenFaq] = useState(0)
+function LineLink({ children }: { children: ReactNode }) {
+  return <a className="button button-primary" href={LINE_URL} target="_blank" rel="noreferrer"><Icon name="line" />{children}</a>
+}
 
+function App() {
   return (
-    <div id="top" className="min-h-screen overflow-x-hidden bg-[#faf8f3] text-[#1f2937]">
+    <div id="top">
+      <a className="skip-link" href="#main">跳到主要內容</a>
       <header className="site-header">
         <div className="container header-inner">
           <Brand />
-          <nav aria-label="主要導覽" className="desktop-nav">
-            {navItems.map(([label, href]) => (
-              <a key={href} href={href}>
-                {label}
-              </a>
-            ))}
+          <nav className="desktop-nav" aria-label="主要導覽">
+            {navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <a className="header-cta" href={LINE_URL} rel="noreferrer" target="_blank">
-            <Icon name="line" />
-            LINE 諮詢
-          </a>
-          <button
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? '關閉選單' : '開啟選單'}
-            className="menu-button"
-            onClick={() => setMenuOpen((value) => !value)}
-            type="button"
-          >
-            <Icon name={menuOpen ? 'x' : 'menu'} className="size-7" />
-          </button>
+          <LineLink>LINE 諮詢</LineLink>
+          <details className="mobile-menu">
+            <summary><Icon name="menu" />選單</summary>
+            <nav aria-label="手機導覽">
+              {navItems.map(([label, href]) => (
+                <a key={href} href={href} onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}>{label}</a>
+              ))}
+            </nav>
+          </details>
         </div>
-        {menuOpen && (
-          <nav aria-label="手機導覽" className="mobile-nav">
-            {navItems.map(([label, href]) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)}>
-                {label}
-                <Icon name="arrow" />
-              </a>
-            ))}
-          </nav>
-        )}
       </header>
 
-      <main>
-        <section className="hero">
-          <div className="hero-glow" />
+      <main id="main" tabIndex={-1}>
+        <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <h1>
-                別花一對一的錢
-              </h1>
-              <h1>
-                只買到 <em>1/3</em> 的時間
-              </h1>
-              <p className="hero-lead">
-                不派大學生、不綁約、不混國小生，專業上台老師親授，搭配獨家自編講義，專為國高中學生規劃個別指導課程
-              </p>
+              <p className="hero-brand">景美天龍</p>
+              <h1 id="hero-title">別花一對一的錢<br />只買到 <strong>1/3</strong> 的時間</h1>
+              <p className="hero-lead">不派大學生、不綁約、不混國小生，專業上台老師親授，搭配獨家自編講義，專為國高中學生規劃個別指導課程。</p>
               <div className="hero-actions">
-                <a className="button button-primary" href={LINE_URL} rel="noreferrer" target="_blank">
-                  <Icon name="line" />
-                  LINE 預約免費弱點診斷
-                  <Icon name="arrow" />
-                </a>
-                <a className="button button-outline" href="#compare">
-                  了解教學特色
-                </a>
+                <LineLink>LINE 預約免費弱點診斷</LineLink>
+                <a className="text-link" href="#compare">看教學比較</a>
               </div>
             </div>
-
-            <div className="hero-visual">
-              <div className="hero-image-wrap">
-                <img
-                  alt="國高中學生一起專注討論課業"
-                  className="hero-image"
-                  src={`${import.meta.env.BASE_URL}images/students.jpg`}
-                />
-              </div>
-            </div>
+            <figure className="hero-photo">
+              <img
+                alt="兩人一起查看筆電上的內容，畫面中有人伸手指向螢幕"
+                fetchPriority="high"
+                height={800}
+                src={`${import.meta.env.BASE_URL}images/one-on-one.jpg`}
+                width={1200}
+              />
+            </figure>
           </div>
         </section>
 
         <section id="compare" className="section compare-section">
           <div className="container">
-            <div className="section-heading centered">
-              <h2>一對一教學，差別在哪裡</h2>
+            <div className="section-intro">
+              <h2>一對一教學，<br />差別在哪裡？</h2>
             </div>
-
-            <div className="compare-table">
-              <div className="compare-header">
-                <div aria-hidden="true" className="compare-label" />
-                <div className="ours-head">
-                  <span className="head-icon">
-                    <Icon name="check" />
-                  </span>
-                  <span>景美天龍</span>
-                </div>
-                <div className="theirs-head">
-                  <span>坊間常見</span>
-                </div>
-              </div>
-              {comparisons.map((item, index) => (
-                <div className="compare-row" key={item.title}>
-                  <div className="row-title">
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <i>
-                      <Icon name={item.icon} />
-                    </i>
-                    <strong>{item.title}</strong>
-                  </div>
-                  <div className="ours-cell">
-                    <span className="mobile-cell-label">景美天龍</span>
-                    <i>
-                      <Icon name="check" className="size-4" />
-                    </i>
-                    <strong>{item.ours}</strong>
-                  </div>
-                  <div className="theirs-cell">
-                    <span className="mobile-cell-label">坊間常見</span>
-                    <b>×</b>
-                    <span>{item.theirs}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <table className="comparison">
+              <thead><tr><th scope="col">比較項目</th><th scope="col">景美天龍</th><th scope="col">坊間常見安排</th></tr></thead>
+              <tbody>
+                {comparisons.map((item) => (
+                  <tr key={item.title}>
+                    <th scope="row"><Icon name={item.icon} />{item.title}</th>
+                    <td><span className="cell-label" aria-hidden="true">景美天龍</span>{item.ours}</td>
+                    <td><span className="cell-label" aria-hidden="true">坊間常見安排</span>{item.theirs}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 
         <section id="one-on-one" className="section one-section">
           <div className="container one-grid">
-            <div className="one-visual">
-              <div className="one-image-frame">
-                <img
-                  alt="老師與學生面對面進行個別教學"
-                  src={`${import.meta.env.BASE_URL}images/one-on-one.jpg`}
-                />
-              </div>
-              <div className="image-number">1:1</div>
-            </div>
-
+            <figure className="classroom">
+              <img loading="lazy" decoding="async" width={1200} height={800} alt="兩人一起查看筆電上的內容" src={`${import.meta.env.BASE_URL}images/one-on-one.jpg`} />
+              <figcaption>一對一個別指導</figcaption>
+            </figure>
             <div className="one-copy">
-              <h2>把時間與學費花在真正能提升成績的地方</h2>
-              <div className="tags">
-                {suitableFor.map((item) => (
-                  <span key={item}>
-                    <Icon name="check" className="size-4" />
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <div className="promise">
-                <span className="promise-icon">
-                  <Icon name="shield" />
-                </span>
-                <div>
-                  <p>
-                    為什麼敢完全不綁約？因為我們對專業上台老師的教學品質有信心，無論是短期衝刺或長期輔導，都能依照學生需求彈性安排。
-                  </p>
-                </div>
-              </div>
-              <a className="button button-primary" href={LINE_URL} rel="noreferrer" target="_blank">
-                <Icon name="line" />
-                LINE 諮詢一對一
-                <Icon name="arrow" />
-              </a>
+              <h2>用自編講義，<br />從你的弱點教起。</h2>
+              <ul className="lesson-tags" aria-label="課程安排">
+                <li className="lesson-tag-primary">不綁約</li>
+                <li>彈性安排</li>
+                <li>可依需求調整</li>
+              </ul>
+              <p>短期衝刺或長期輔導，都可以依學生的學習需求安排。</p>
+              <ul className="checklist">
+                {suitableFor.map((item) => <li key={item}><Icon name="check" />{item}</li>)}
+              </ul>
+              <LineLink>LINE 諮詢一對一</LineLink>
             </div>
           </div>
         </section>
 
         <section id="courses" className="section courses-section">
           <div className="container">
-            <div className="section-heading centered">
+            <div className="section-intro">
               <h2>國高中課程</h2>
             </div>
             <div className="course-grid">
               <article className="course-card junior">
-                <div className="course-top">
-                  <b>國中部</b>
-                </div>
-                <div className="course-body">
-                  <div className="subjects">
-                    {['數學', '英文', '自然'].map((subject) => (
-                      <span key={subject}>{subject}</span>
-                    ))}
-                  </div>
-                  <ul>
-                    {[
-                      '理解觀念，不只反覆記憶答案',
-                      '結合題型練習與錯誤檢討',
-                      '依年級與程度討論合適安排',
-                    ].map((item) => (
-                      <li key={item}>
-                        <Icon name="check" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <h3>國中部</h3><p>數學／英文／自然</p>
+                <ul><li>理解觀念，不只反覆記憶答案</li><li>結合題型練習與錯誤檢討</li><li>依年級與程度討論合適安排</li></ul>
               </article>
               <article className="course-card senior">
-                <div className="course-top">
-                  <b>高中部</b>
-                </div>
-                <div className="course-body">
-                  <div className="subjects">
-                    {['數學', '英文', '自然'].map((subject) => (
-                      <span key={subject}>{subject}</span>
-                    ))}
-                  </div>
-                  <ul>
-                    {[
-                      '觀念統整，銜接進階題型',
-                      '針對段考與升學目標規劃準備方向',
-                      '景美女中數學專班資訊歡迎洽詢',
-                    ].map((item) => (
-                      <li key={item}>
-                        <Icon name="check" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <h3>高中部</h3><p>數學／英文／自然</p>
+                <ul><li>觀念統整，銜接進階題型</li><li>針對段考與升學目標規劃準備方向</li><li>景美女中數學專班資訊歡迎洽詢</li></ul>
               </article>
             </div>
           </div>
@@ -422,103 +305,48 @@ function App() {
 
         <section id="faq" className="section faq-section">
           <div className="container faq-grid">
-            <div className="faq-copy">
-              <h2>常見問題</h2>
-            </div>
+            <h2>常見問題</h2>
             <div className="accordion">
-              {faqs.map((faq, index) => {
-                const isOpen = openFaq === index
-                return (
-                  <div className={`faq-item ${isOpen ? 'open' : ''}`} key={faq.question}>
-                    <button
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? -1 : index)}
-                      type="button"
-                    >
-                      <span>Q{index + 1}</span>
-                      <strong>{faq.question}</strong>
-                      <i>
-                        <Icon name="chevron" />
-                      </i>
-                    </button>
-                    {isOpen && (
-                      <div className="faq-answer">
-                        <span>A</span>
-                        <p>{faq.answer}</p>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
+              {faqs.map((faq, index) => (
+                <details key={faq.question} name="enrollment-faq" open={index === 0}>
+                  <summary>{faq.question}<Icon name="chevron" /></summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
 
-        <section id="contact" className="contact-section">
-          <div className="contact-pattern" />
-          <div className="container contact-inner">
-            <div className="contact-copy">
-              <h2>聯絡我們</h2>
-              <h4>別等到發成績單，才開始找方法</h4>
-              <div className="contact-actions">
-                <a className="button button-light" href={LINE_URL} rel="noreferrer" target="_blank">
-                  <Icon name="line" />
-                  LINE 諮詢
-                </a>
-                <a className="button button-ghost" href={PHONE_URL}>
-                  <Icon name="phone" />
-                  電話聯絡
-                </a>
-                <a className="button button-ghost" href={MAP_URL} rel="noreferrer" target="_blank">
-                  <Icon name="map" />
-                  Google 地圖導航
-                </a>
-                <a className="button button-ghost" href={FB_URL} rel="noreferrer" target="_blank">
-                  <Icon name="facebook" />
-                  FB 粉專
-                </a>
-              </div>
+        <section id="contact" className="section contact-section">
+          <div className="container contact-grid">
+            <div>
+              <h2>哪一科讓你卡住？<br />和景美教室聊聊。</h2>
+              <p>歡迎透過 LINE 或電話聯絡景美教室，聊聊年級、學習狀況及希望加強的部分。</p>
+              <LineLink>LINE 諮詢</LineLink>
             </div>
-            <div className="contact-card">
-              <Brand />
-              <div className="contact-divider" />
-              <div className="contact-detail">
-                <span><Icon name="map" /></span>
-                <div>
-                  <small>教室地址</small>
-                  <strong>台北市文山區樟新街9號1樓</strong>
-                </div>
+            <address>
+              <h3>景美天龍教室</h3>
+              <p>台北市文山區樟新街9號1樓</p>
+              <a className="contact-phone" href={PHONE_URL}>02-8661-5550</a>
+              <div className="contact-links">
+                <a href={MAP_URL} target="_blank" rel="noreferrer">Google 地圖導航</a>
+                <a href={FB_URL} target="_blank" rel="noreferrer">Facebook 粉專</a>
               </div>
-              <a className="contact-detail" href={PHONE_URL}>
-                <span><Icon name="phone" /></span>
-                <div>
-                  <small>聯絡電話</small>
-                  <strong>02-8661-5550</strong>
-                </div>
-              </a>
-            </div>
+            </address>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
-          <p><strong>景美天龍</strong>／天龍教育機構景美教室</p>
-        </div>
+        <div className="container footer-inner"><Brand footer /><a href="#top">回到頂部 ↑</a></div>
       </footer>
-
       <div className="mobile-sticky" aria-label="快速聯絡">
-        <a href={PHONE_URL}>
-          <Icon name="phone" />
-          <span>電話聯絡</span>
-        </a>
-        <a href={LINE_URL} rel="noreferrer" target="_blank">
-          <Icon name="line" />
-          <span>LINE 諮詢</span>
-        </a>
+        <a className="button" href={PHONE_URL}><Icon name="phone" />電話聯絡</a>
+        <LineLink>LINE 諮詢</LineLink>
       </div>
     </div>
   )
 }
 
 export default App
+

@@ -3,8 +3,15 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const page = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+
+if (root.firstElementChild) {
+  ReactDOM.hydrateRoot(root, page)
+} else {
+  ReactDOM.createRoot(root).render(page)
+}
