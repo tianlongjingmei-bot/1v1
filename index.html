@@ -1,16 +1,1492 @@
-<!doctype html>
-<html lang="<!-- figma:lang -->">
-  <head>
-    <!-- figma:head-start -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><!-- figma:title --></title>
-    <!-- figma:head-end -->
-  </head>
-  <body>
-    <!-- figma:body-start -->
-    <div id="root"><!-- app-html --></div>
-    <script type="module" src="/src/main.tsx"></script>
-    <!-- figma:body-end -->
-  </body>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>景美天龍一對一教學專區｜100% 真一對一・完全不綁約</title>
+
+  <!-- Google SEO 搜尋引擎優化設定 -->
+  <meta name="description" content="臺北市文山區景美天龍一對一教學專區。100% 獨立一對一教學、專業上台名師親授、獨家自編講義、完全不綁約，為國高中生量身打造最高效的升學路徑。" />
+  <meta name="keywords" content="景美天龍, 文山區一對一補習班, 國中一對一, 高中一對一, 不綁約家教, 楊碩數學, 琦遇英文, 陳伶國文, 楊易自然, 景美女中專班" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph 社群分享預覽（LINE / Facebook 分享卡片） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:title" content="景美天龍一對一教學專區｜100% 真一對一・完全不綁約" />
+  <meta property="og:description" content="把每一分鐘，都花在真正能提分的地方！專業上台名師親授、獨家自編講義、完全不綁約，歡迎加入 LINE 諮詢。" />
+  <meta property="og:image" content="多元講座.jpg" />
+
+  <!-- 瀏覽器分頁小圖示 (Inline SVG Favicon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23C85A32'/%3E%3Cpath d='M32 14l4.8 9.8 10.8 1.6-7.8 7.6 1.8 10.8L32 38.7l-9.6 5.1 1.8-10.8-7.8-7.6 10.8-1.6L32 14z' fill='%23F2B84B'/%3E%3C/svg%3E" />
+
+  <!-- Google 在地商家結構化資料 (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "景美天龍文理短期補習班｜一對一教學專區",
+    "description": "臺北市文山區國高中 100% 真一對一教學，專業上台名師親授、獨家自編講義、完全不綁約。",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "樟新里樟新街9號",
+      "addressLocality": "文山區",
+      "addressRegion": "臺北市",
+      "addressCountry": "TW"
+    }
+  }
+  </script>
+
+  <!-- Google Fonts：Zen Maru Gothic（圓潤可愛標題）＋ Noto Sans TC（清晰內文） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js CDN：用於直接繪製天龍報報 PDF 第 1 頁預覽封面 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FFFBF5',
+            charcoal: {
+              DEFAULT: '#3B2F2F',
+              muted: '#736460',
+            },
+            terracotta: {
+              DEFAULT: '#C85A32',
+              dark: '#A74522',
+              soft: '#FDF0EB',
+              border: '#F3C5B4',
+            },
+            mustard: {
+              DEFAULT: '#F2B84B',
+              soft: '#FEF7E4',
+              border: '#F7DC9C',
+            },
+            mint: {
+              DEFAULT: '#389E82',
+              soft: '#EAF7F3',
+              border: '#B4E2D4',
+            },
+            slateblue: {
+              DEFAULT: '#4D7EA8',
+              soft: '#EDF4FA',
+              border: '#C1D9EE',
+            },
+            coralpink: {
+              DEFAULT: '#DF6D7A',
+              soft: '#FDF0F2',
+              border: '#F5C4CA',
+            },
+            linegreen: {
+              DEFAULT: '#06C755',
+              dark: '#05A847',
+            }
+          },
+          fontFamily: {
+            cute: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'tactile': '0 6px 0 0 rgba(59, 47, 47, 0.12)',
+            'tactile-terracotta': '0 6px 0 0 #A74522',
+            'tactile-mustard': '0 6px 0 0 #D99B29',
+            'polaroid': '0 14px 28px -8px rgba(59, 47, 47, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 全域防水平溢位與點點筆記本底紋 */
+    html, body {
+      overflow-x: clip;
+      background-color: #FFFBF5;
+      color: #3B2F2F;
+    }
+
+    .bg-dot-notebook {
+      background-color: #FFFBF5;
+      background-image: radial-gradient(rgba(200, 90, 50, 0.16) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+    }
+
+    /* 手帳紙膠帶裝飾 */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: rgba(242, 184, 75, 0.72);
+      border-left: 2px dashed rgba(255, 255, 255, 0.6);
+      border-right: 2px dashed rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(2px);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .washi-tape-mint { background: rgba(56, 158, 130, 0.55); transform: translateX(-50%) rotate(2deg); }
+    .washi-tape-pink { background: rgba(223, 109, 122, 0.55); transform: translateX(-50%) rotate(-3deg); }
+    .washi-tape-terracotta { background: rgba(200, 90, 50, 0.58); transform: translateX(-50%) rotate(2deg); }
+    .washi-tape-blue { background: rgba(77, 126, 168, 0.55); transform: translateX(-50%) rotate(-1.5deg); }
+
+    /* Hero 輕盈漂浮手繪元素動畫 */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-12px) rotate(calc(var(--rot, 0deg) + 4deg)); }
+    }
+    .float-doodle {
+      animation: gentleFloat var(--dur, 5.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      will-change: transform;
+    }
+
+    /* 學生優秀榜單：無縫無限水平輪播畫廊 */
+    .marquee-viewport {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+      animation: marqueeScroll 80s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 票券鋸齒圓孔效果（完全不綁約王牌區塊） */
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: #FFFBF5;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .ticket-notch-left { left: -14px; }
+    .ticket-notch-right { right: -14px; }
+
+    /* 隱藏水平捲軸 */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-mustard/50 selection:text-charcoal">
+
+  <!-- ==================== 1. 頂部導覽列 ==================== -->
+  <header class="sticky top-0 z-50 bg-paper/92 backdrop-blur-md border-b-2 border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- 品牌 Logo（已直接綁定同層根目錄的 天龍logo.png） -->
+        <a href="#top" class="flex items-center gap-2.5 group flex-shrink-0">
+          <img
+            src="天龍logo.png"
+            alt="景美天龍 Logo"
+            class="h-11 sm:h-12 w-auto max-w-[160px] object-contain rounded-xl shadow-sm group-hover:scale-105 transition-transform"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden w-11 h-11 rounded-2xl bg-terracotta text-white flex items-center justify-center font-cute font-black text-sm shadow-sm group-hover:rotate-6 transition-transform">
+            天龍
+          </div>
+          <div class="flex flex-col">
+            <span class="font-cute text-lg sm:text-xl font-black tracking-wide text-charcoal group-hover:text-terracotta transition-colors leading-none">
+              景美天龍
+            </span>
+            <span class="text-[11px] font-bold text-terracotta mt-1">
+              一對一教學專區
+            </span>
+          </div>
+        </a>
+
+        <!-- 桌面版導覽連結 -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-charcoal-muted">
+          <a href="#features" class="hover:text-terracotta transition-colors">六大特色</a>
+          <a href="#no-contract" class="hover:text-terracotta transition-colors">完全不綁約</a>
+          <a href="#comparison" class="hover:text-terracotta transition-colors">6 大差別</a>
+          <a href="#courses" class="hover:text-terracotta transition-colors">客製課程</a>
+          <a href="#teachers" class="hover:text-terracotta transition-colors">專業師資</a>
+          <a href="#environment" class="hover:text-terracotta transition-colors">教室環境</a>
+          <a href="#honors" class="hover:text-terracotta transition-colors">榮譽榜單</a>
+          <a href="#news" class="hover:text-terracotta transition-colors">天龍報報</a>
+        </nav>
+
+        <!-- 右側按鈕 -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openActionModal('call')" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-mustard-soft hover:bg-mustard text-charcoal border-2 border-mustard font-cute font-bold text-xs sm:text-sm transition-colors">
+            📞 立即來電
+          </button>
+          <button onclick="openActionModal('line')" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full bg-linegreen hover:bg-linegreen-dark text-white font-cute font-bold text-xs sm:text-sm shadow-sm hover:scale-105 transition-all">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.91 2 10.74c0 2.75 1.45 5.21 3.74 6.84-.16.59-.59 2.13-.68 2.47-.11.42.15.41.32.3.13-.09 2.09-1.42 2.94-2 .54.08 1.1.12 1.68.12 5.52 0 10-3.91 10-8.73S17.52 2 12 2z"/></svg>
+            LINE 諮詢
+          </button>
+          <!-- 手機選單開關 -->
+          <button id="mobile-menu-btn" aria-label="開啟選單" class="lg:hidden p-2 rounded-xl border-2 border-charcoal/15 text-charcoal hover:bg-terracotta-soft">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-paper border-t-2 border-charcoal/10 px-4 py-4 space-y-2 shadow-xl">
+      <div class="grid grid-cols-2 gap-2 text-sm font-bold">
+        <a href="#features" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">六大特色</a>
+        <a href="#no-contract" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">完全不綁約</a>
+        <a href="#comparison" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">6 大差別</a>
+        <a href="#courses" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">客製課程</a>
+        <a href="#teachers" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">專業師資</a>
+        <a href="#honors" class="mobile-link px-3 py-2.5 rounded-2xl bg-white border border-charcoal/10 text-center">榮譽榜單</a>
+      </div>
+      <a href="#news" class="mobile-link block w-full py-2.5 rounded-2xl bg-mustard-soft border border-mustard text-center font-bold text-sm text-charcoal">每週時事・天龍報報專欄</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. Hero 首屏（置中大氣排版 × 無文字手繪漂浮視差特效） ==================== -->
+    <section id="hero-section" class="relative bg-dot-notebook pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
+      <!-- 柔和背景色暈 -->
+      <div class="pointer-events-none absolute top-10 left-1/4 w-72 h-72 rounded-full bg-mustard/25 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-6 right-1/4 w-80 h-80 rounded-full bg-terracotta/15 blur-3xl"></div>
+
+      <!-- 左側純手繪漂浮文具與星芒（桌機顯示，無文字，隨滑鼠微視差移動） -->
+      <div class="parallax-doodle pointer-events-none hidden lg:block absolute top-16 left-[8%]" data-speed="18">
+        <div class="float-doodle" style="--rot: -10deg; --dur: 5.2s;">
+          <svg width="74" height="74" viewBox="0 0 80 80" fill="none">
+            <rect x="14" y="12" width="48" height="56" rx="10" fill="#FEF7E4" stroke="#3B2F2F" stroke-width="2.6"/>
+            <line x1="25" y1="28" x2="51" y2="28" stroke="#C85A32" stroke-width="3" stroke-linecap="round"/>
+            <line x1="25" y1="40" x2="47" y2="40" stroke="#3B2F2F" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+            <line x1="25" y1="52" x2="42" y2="52" stroke="#3B2F2F" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+            <circle cx="14" cy="24" r="3.5" fill="#C85A32"/>
+            <circle cx="14" cy="40" r="3.5" fill="#C85A32"/>
+            <circle cx="14" cy="56" r="3.5" fill="#C85A32"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="parallax-doodle pointer-events-none hidden lg:block absolute bottom-16 left-[12%]" data-speed="-14">
+        <div class="float-doodle" style="--rot: 12deg; --dur: 6.2s; --delay: 0.8s;">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L37 25L56 30L37 35L32 54L27 35L8 30L27 25L32 6Z" fill="#F2B84B" stroke="#3B2F2F" stroke-width="2.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 右側純手繪漂浮文具與星芒 -->
+      <div class="parallax-doodle pointer-events-none hidden lg:block absolute top-20 right-[9%]" data-speed="-18">
+        <div class="float-doodle" style="--rot: 14deg; --dur: 5.8s; --delay: 0.4s;">
+          <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+            <path d="M54 14L66 26L28 64L14 66L16 52L54 14Z" fill="#FDF0EB" stroke="#3B2F2F" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M46 22L58 34" stroke="#C85A32" stroke-width="2.8"/>
+            <path d="M16 52L28 64" stroke="#3B2F2F" stroke-width="2.4"/>
+            <path d="M54 14L60 8C62 6 65 6 67 8L72 13C74 15 74 18 72 20L66 26" fill="#DF6D7A" stroke="#3B2F2F" stroke-width="2.4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="parallax-doodle pointer-events-none hidden lg:block absolute bottom-14 right-[12%]" data-speed="15">
+        <div class="float-doodle" style="--rot: -8deg; --dur: 6.5s; --delay: 1.2s;">
+          <svg width="68" height="68" viewBox="0 0 72 72" fill="none">
+            <circle cx="36" cy="36" r="24" fill="#EAF7F3" stroke="#3B2F2F" stroke-width="2.5"/>
+            <path d="M25 36L33 44L48 27" stroke="#389E82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 中央主內容 -->
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- 最大主標題（上方保持完全乾淨留白） -->
+        <h1 class="font-cute text-4xl sm:text-6xl lg:text-[64px] font-black text-charcoal leading-[1.16] tracking-tight mb-6">
+          景美天龍一對一教學專區
+        </h1>
+
+        <!-- 副標題（搭配手繪暖黃螢光底線 SVG） -->
+        <div class="inline-block relative mb-7">
+          <p class="font-cute text-xl sm:text-3xl font-black text-terracotta leading-snug relative z-10">
+            把每一分鐘，都花在真正能提分的地方！
+          </p>
+          <svg class="w-full h-3.5 -mt-1.5 text-mustard/80" viewBox="0 0 360 16" fill="none" preserveAspectRatio="none">
+            <path d="M4 11C85 4 275 3 356 10" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- 簡潔有力核心介紹 -->
+        <p class="text-base sm:text-lg text-charcoal-muted max-w-2xl mx-auto leading-relaxed mb-10">
+          拒絕 1 對 3 輪流顧、拒絕兼職流動師資、更拒絕高額綁約壓力。<br class="hidden sm:inline" />
+          由景美天龍專業上台名師全程親授，依照孩子程度量身規劃進度與獨家自編講義。
+        </p>
+
+        <!-- 雙行動按鈕 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="openActionModal('line', '想詢問【景美天龍一對一教學】排課與方案')" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-cute font-black text-base sm:text-lg shadow-tactile-terracotta hover:-translate-y-0.5 active:translate-y-0.5 transition-all">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.91 2 10.74c0 2.75 1.45 5.21 3.74 6.84-.16.59-.59 2.13-.68 2.47-.11.42.15.41.32.3.13-.09 2.09-1.42 2.94-2 .54.08 1.1.12 1.68.12 5.52 0 10-3.91 10-8.73S17.52 2 12 2z"/></svg>
+            LINE 諮詢一對一 →
+          </button>
+          <a href="#comparison" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white hover:bg-mustard-soft text-charcoal border-2 border-charcoal/20 font-cute font-black text-base sm:text-lg shadow-tactile hover:-translate-y-0.5 transition-all">
+            看看我們哪裡不一樣 ↓
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.5 景美天龍一對一「六大特色」 ==================== -->
+    <section id="features" class="bg-paper pt-14 pb-8 sm:pt-20 sm:pb-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal mb-3">
+            為什麼家長都選景美天龍一對一？
+          </h2>
+          <p class="text-sm sm:text-base text-charcoal-muted">
+            六大核心優勢，讓每一分學費與時間都轉化為看得見的段考進步。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 特色 1 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-terracotta-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center text-2xl mb-4">🎯</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">100% 獨立一對一</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              拒絕坊間名為個別指導、實為 1 對 3 輪流顧的模式。整堂課老師全程專注於單一學生，有問題即時解答。
+            </p>
+          </div>
+
+          <!-- 特色 2（高亮不綁約） -->
+          <div class="bg-mustard-soft/75 rounded-[1.8rem] p-6 border-2 border-mustard shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-mustard text-charcoal flex items-center justify-center text-2xl">🔓</div>
+              <span class="px-3 py-1 rounded-full bg-terracotta text-white font-cute font-black text-[11px]">家長最安心</span>
+            </div>
+            <h3 class="font-cute text-xl font-black text-terracotta-dark mb-2">完全不綁約・彈性排課</h3>
+            <p class="text-sm text-charcoal/80 leading-relaxed">
+              不強迫買斷大量堂數，無論是短期段考急救或長期弱科打底，都能依孩子實際需求彈性安排。
+            </p>
+          </div>
+
+          <!-- 特色 3 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-slateblue-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-slateblue-soft text-slateblue flex items-center justify-center text-2xl mb-4">👨‍🏫</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">專業上台名師親授</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              絕非流動率高的兼職大學生，由景美天龍四大專業上台教學團隊親自指導，精準掌握國高中命題趨勢。
+            </p>
+          </div>
+
+          <!-- 特色 4 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-coralpink-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-coralpink-soft text-coralpink flex items-center justify-center text-2xl mb-4">📘</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">獨家自編精準教材</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              學霸對決、狂練百題與考前猜題，針對孩子弱點精準配對教材，不拿市售參考書隨意硬套。
+            </p>
+          </div>
+
+          <!-- 特色 5 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-mint-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-mint-soft text-mint flex items-center justify-center text-2xl mb-4">💬</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">定期回饋・親師同步</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              不只關注考試成績，也重視學生的學習態度與課堂表現，透過定期回饋與家長保持溝通，適時調整教學方向。
+            </p>
+          </div>
+
+          <!-- 特色 6 -->
+          <div class="bg-white rounded-[1.8rem] p-6 border-2 border-mustard-border shadow-polaroid hover:-translate-y-1.5 transition-transform">
+            <div class="w-12 h-12 rounded-2xl bg-mustard-soft text-charcoal flex items-center justify-center text-2xl mb-4">🏫</div>
+            <h3 class="font-cute text-xl font-black text-charcoal mb-2">安靜單純學習空間</h3>
+            <p class="text-sm text-charcoal-muted leading-relaxed">
+              提供安靜單純的學習空間，設有自習教室與補課專區，並定期安排環境清潔維護，讓學生能安心學習。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 核心王牌放大區：「完全不綁約」票券風亮點 ==================== -->
+    <section id="no-contract" class="bg-paper py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative rounded-[2.2rem] bg-terracotta text-white p-7 sm:p-12 shadow-tactile-terracotta border-2 border-charcoal/15 overflow-hidden">
+          <!-- 票券左右圓孔裝飾 -->
+          <div class="ticket-notch-left hidden sm:block"></div>
+          <div class="ticket-notch-right hidden sm:block"></div>
+
+          <!-- 背景柔和圓點裝飾 -->
+          <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10"></div>
+          <div class="pointer-events-none absolute -left-10 -bottom-16 w-48 h-48 rounded-full bg-mustard/20"></div>
+
+          <div class="relative z-10 text-center max-w-3xl mx-auto mb-9">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mustard text-charcoal font-cute font-black text-xs sm:text-sm mb-4 shadow-sm">
+              🛡️ 家長最安心的三大承諾
+            </div>
+            <h2 class="font-cute text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-3">
+              為什麼景美天龍敢「完全不綁約」？
+            </h2>
+            <p class="text-white/90 text-sm sm:text-base font-medium leading-relaxed">
+              好老師不需要靠合約留人，我們用每一次段考的真實進步留住你！
+            </p>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- 承諾卡 1 -->
+            <div class="rounded-3xl bg-white/12 backdrop-blur-sm border-2 border-dashed border-white/35 p-6">
+              <div class="w-12 h-12 rounded-2xl bg-mustard text-charcoal flex items-center justify-center text-2xl mb-4 shadow-sm">🔓</div>
+              <h3 class="font-cute text-xl font-black mb-2">不強迫買斷大量堂數</h3>
+              <p class="text-sm text-white/90 leading-relaxed">
+                坊間一對一常要求一次預繳 30～50 堂；在景美天龍，不論是短期段考急救還是長期弱科打底，都能依實際需求彈性安排。
+              </p>
+            </div>
+
+            <!-- 承諾卡 2 -->
+            <div class="rounded-3xl bg-white/12 backdrop-blur-sm border-2 border-dashed border-white/35 p-6">
+              <div class="w-12 h-12 rounded-2xl bg-mustard text-charcoal flex items-center justify-center text-2xl mb-4 shadow-sm">🤝</div>
+              <h3 class="font-cute text-xl font-black mb-2">選課與調課零壓力</h3>
+              <p class="text-sm text-white/90 leading-relaxed">
+                不靠繁複條文綁架家長，把選擇權 100% 還給家庭。孩子學習節奏改變，課程安排隨時都能與主任溝通調整。
+              </p>
+            </div>
+
+            <!-- 承諾卡 3 -->
+            <div class="rounded-3xl bg-white/12 backdrop-blur-sm border-2 border-dashed border-white/35 p-6">
+              <div class="w-12 h-12 rounded-2xl bg-mustard text-charcoal flex items-center justify-center text-2xl mb-4 shadow-sm">🏆</div>
+              <h3 class="font-cute text-xl font-black mb-2">敢不綁約的專業底氣</h3>
+              <p class="text-sm text-white/90 leading-relaxed">
+                因為授課的是長期深耕國高中升學的專業上台名師，不是流動率高的兼職人員，我們對每一堂課的品質有絕對信心。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 6 大差別比較表 ==================== -->
+    <section id="comparison" class="bg-paper py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 sm:mb-12">
+          <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal">
+            同樣一對一教學，差別在哪裡？
+          </h2>
+        </div>
+
+        <!-- 比較表卡片容器 -->
+        <div class="bg-white rounded-[2rem] border-2 border-charcoal/15 shadow-polaroid overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr>
+                  <th class="w-[22%] bg-[#F5F0E8] p-5 text-sm font-cute font-black text-charcoal-muted border-b border-charcoal/10">比較項目</th>
+                  <th class="w-[41%] bg-terracotta text-white p-5 font-cute font-black text-lg border-b border-terracotta-dark">
+                    <div class="flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-xs">✓</span>
+                      景美天龍
+                    </div>
+                  </th>
+                  <th class="w-[37%] bg-[#EBE5DC] text-charcoal p-5 font-cute font-black text-base border-b border-charcoal/10">坊間常見</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-charcoal/10 text-sm sm:text-[15px]">
+                <!-- 01 -->
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="p-5 bg-[#FAF6F0] font-cute font-black text-charcoal">
+                    <div class="flex items-center justify-between">
+                      <span>👤 教學比例</span>
+                      <span class="text-xs text-charcoal/30 font-sans">01</span>
+                    </div>
+                  </td>
+                  <td class="p-5 bg-terracotta-soft/45 font-bold text-charcoal">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full bg-terracotta text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✓</span>
+                      <span>100% 一對一教學，老師全程專注於單一學生</span>
+                    </div>
+                  </td>
+                  <td class="p-5 text-charcoal-muted">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full border border-charcoal/30 text-charcoal/50 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✕</span>
+                      <span>名為個別指導，實際上卻是 1 對 3，老師需要輪流指導不同學生</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 02 -->
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="p-5 bg-[#FAF6F0] font-cute font-black text-charcoal">
+                    <div class="flex items-center justify-between">
+                      <span>⏱️ 有效教學時間</span>
+                      <span class="text-xs text-charcoal/30 font-sans">02</span>
+                    </div>
+                  </td>
+                  <td class="p-5 bg-terracotta-soft/45 font-bold text-charcoal">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full bg-terracotta text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✓</span>
+                      <span>完整個人教學時間，遇到問題能即時提問與解答</span>
+                    </div>
+                  </td>
+                  <td class="p-5 text-charcoal-muted">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full border border-charcoal/30 text-charcoal/50 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✕</span>
+                      <span>實際教學時間僅約三分之一，其餘時間多半需要自行寫題目</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 03 -->
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="p-5 bg-[#FAF6F0] font-cute font-black text-charcoal">
+                    <div class="flex items-center justify-between">
+                      <span>🛡️ 師資背景</span>
+                      <span class="text-xs text-charcoal/30 font-sans">03</span>
+                    </div>
+                  </td>
+                  <td class="p-5 bg-terracotta-soft/45 font-bold text-charcoal">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full bg-terracotta text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✓</span>
+                      <span>專業上台老師親授，熟悉國高中課程與命題趨勢</span>
+                    </div>
+                  </td>
+                  <td class="p-5 text-charcoal-muted">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full border border-charcoal/30 text-charcoal/50 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✕</span>
+                      <span>兼職大學生授課，師資流動率較高，教學品質較難維持一致</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 04 -->
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="p-5 bg-[#FAF6F0] font-cute font-black text-charcoal">
+                    <div class="flex items-center justify-between">
+                      <span>🎯 教材規劃</span>
+                      <span class="text-xs text-charcoal/30 font-sans">04</span>
+                    </div>
+                  </td>
+                  <td class="p-5 bg-terracotta-soft/45 font-bold text-charcoal">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full bg-terracotta text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✓</span>
+                      <span>學霸對決、狂練百題與考前猜題，針對孩子弱點精準配對教材</span>
+                    </div>
+                  </td>
+                  <td class="p-5 text-charcoal-muted">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full border border-charcoal/30 text-charcoal/50 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✕</span>
+                      <span>使用市售參考書或學校講義，較缺乏個別化教材規劃</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 05（家長最安心高亮列） -->
+                <tr class="bg-mustard-soft/75">
+                  <td class="p-5 bg-mustard-soft font-cute font-black text-charcoal border-l-4 border-terracotta">
+                    <div class="flex items-center justify-between">
+                      <span>✨ 合約收費</span>
+                      <span class="text-xs text-terracotta font-sans font-bold">05</span>
+                    </div>
+                    <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold">家長最安心</span>
+                  </td>
+                  <td class="p-5 bg-mustard-soft font-black text-terracotta-dark">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full bg-terracotta text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✓</span>
+                      <span>完全不綁約、不強迫買斷堂數，依照實際需求彈性安排</span>
+                    </div>
+                  </td>
+                  <td class="p-5 bg-mustard-soft/40 text-charcoal-muted">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full border border-charcoal/30 text-charcoal/50 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✕</span>
+                      <span>通常需要預先購買較多堂數，課程與退費彈性較低</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 06 -->
+                <tr class="hover:bg-paper/70 transition-colors">
+                  <td class="p-5 bg-[#FAF6F0] font-cute font-black text-charcoal">
+                    <div class="flex items-center justify-between">
+                      <span>🏫 學習環境</span>
+                      <span class="text-xs text-charcoal/30 font-sans">06</span>
+                    </div>
+                  </td>
+                  <td class="p-5 bg-terracotta-soft/45 font-bold text-charcoal">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full bg-terracotta text-white flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✓</span>
+                      <span>提供安靜單純的學習空間，設有自習教室與補課專區，並定期安排環境清潔維護，讓學生能安心學習</span>
+                    </div>
+                  </td>
+                  <td class="p-5 text-charcoal-muted">
+                    <div class="flex items-start gap-2.5">
+                      <span class="w-5 h-5 rounded-full border border-charcoal/30 text-charcoal/50 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">✕</span>
+                      <span>國小安親班與國高中課程共用空間，學生年齡層較多，環境較容易受到干擾</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 國高中專屬 1 對 1 客製教學 ＋ 多元班型背書 ==================== -->
+    <section id="courses" class="bg-mustard-soft/45 py-16 sm:py-22 border-y-2 border-charcoal/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal mb-4">
+            國高中專屬 1 對 1 客製教學
+          </h2>
+          <p class="text-base sm:text-lg text-charcoal-muted leading-relaxed">
+            從基礎觀念、段考複習到升學準備，依照學生程度與學習需求，規劃最合適的教學內容。
+          </p>
+        </div>
+
+        <!-- 國中 × 高中 雙階段客製卡 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7 mb-10">
+          <!-- 國中 1對1 卡片 -->
+          <div class="bg-white rounded-[2rem] p-7 sm:p-9 border-2 border-mint-border shadow-polaroid flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-4 py-1.5 rounded-full bg-mint text-white font-cute font-black text-sm">國一・國二・國三</span>
+                <span class="text-3xl">🌱</span>
+              </div>
+              <h3 class="font-cute text-2xl sm:text-3xl font-black text-charcoal mb-5">國中一對一客製輔導</h3>
+              <div class="flex flex-wrap gap-2.5 mb-6">
+                <span class="px-3.5 py-1.5 rounded-full bg-mint-soft text-mint font-bold text-xs sm:text-sm">國中英文</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-mint-soft text-mint font-bold text-xs sm:text-sm">國中數學</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-mint-soft text-mint font-bold text-xs sm:text-sm">國中理化／自然</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-mint-soft text-mint font-bold text-xs sm:text-sm">國三國文</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-mustard-soft text-charcoal font-bold text-xs sm:text-sm">會考總複習</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-charcoal-muted mb-7">
+                <li class="flex items-start gap-2"><span class="text-mint font-black">✓</span><span>針對校內版本與段考範圍客製進度，觀念打底與易錯題精練並重。</span></li>
+                <li class="flex items-start gap-2"><span class="text-mint font-black">✓</span><span>不只關注考試成績，也重視學生的學習態度與課堂表現，透過定期回饋與家長保持溝通，適時調整教學方向。</span></li>
+              </ul>
+            </div>
+            <button onclick="openActionModal('line', '想詢問【國中一對一客製教學】')" class="w-full py-3.5 rounded-full bg-mint hover:bg-[#2E856D] text-white font-cute font-black text-sm sm:text-base transition-colors">
+              詢問國中 1 對 1 課程 →
+            </button>
+          </div>
+
+          <!-- 高中 1對1 卡片 -->
+          <div class="bg-white rounded-[2rem] p-7 sm:p-9 border-2 border-terracotta-border shadow-polaroid flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="px-4 py-1.5 rounded-full bg-terracotta text-white font-cute font-black text-sm">高一・高二・高三</span>
+                <span class="text-3xl">🚀</span>
+              </div>
+              <h3 class="font-cute text-2xl sm:text-3xl font-black text-charcoal mb-5">高中一對一升學衝刺</h3>
+              <div class="flex flex-wrap gap-2.5 mb-6">
+                <span class="px-3.5 py-1.5 rounded-full bg-terracotta-soft text-terracotta font-bold text-xs sm:text-sm">高中國文</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-terracotta-soft text-terracotta font-bold text-xs sm:text-sm">高中英文</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-terracotta-soft text-terracotta font-bold text-xs sm:text-sm">高中數學（數A／數B）</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-terracotta-soft text-terracotta font-bold text-xs sm:text-sm">高中自然／物理</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-mustard-soft text-charcoal font-bold text-xs sm:text-sm">學測總複習</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-charcoal-muted mb-7">
+                <li class="flex items-start gap-2"><span class="text-terracotta font-black">✓</span><span>高一穩固基礎、高二精進班群核心單元、高三學測全真模考與寫作精修。</span></li>
+                <li class="flex items-start gap-2"><span class="text-terracotta font-black">✓</span><span>彈性配合社團與通勤作息，專攻最容易失分的觀念與素養混合題。</span></li>
+              </ul>
+            </div>
+            <button onclick="openActionModal('line', '想詢問【高中一對一升學衝刺】')" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-cute font-black text-sm sm:text-base transition-colors">
+              詢問高中 1 對 1 課程 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 多元班型品牌背書卡片 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-dashed border-charcoal/20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-soft text-terracotta font-cute font-black text-xs">
+              🔥 高三衝刺最高進步 10 級分
+            </div>
+            <h3 class="font-cute text-xl sm:text-2xl font-black text-charcoal">
+              除了 1對1，景美天龍也提供多元班型自由選擇！
+            </h3>
+            <p class="text-sm text-charcoal-muted">
+              可依孩子不同學期目標，彈性搭配團體班或短期衝刺課程，打造最適合的升學組合。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 lg:max-w-lg lg:justify-end">
+            <span class="px-4 py-2 rounded-2xl bg-mint-soft border border-mint-border text-charcoal font-cute font-bold text-xs sm:text-sm">國中 15 人精緻小班</span>
+            <span class="px-4 py-2 rounded-2xl bg-terracotta-soft border border-terracotta-border text-charcoal font-cute font-bold text-xs sm:text-sm">雙北唯一景女專班</span>
+            <span class="px-4 py-2 rounded-2xl bg-mustard-soft border border-mustard-border text-charcoal font-cute font-bold text-xs sm:text-sm">高三學測全天衝刺班</span>
+            <span class="px-4 py-2 rounded-2xl bg-slateblue-soft border border-slateblue-border text-charcoal font-cute font-bold text-xs sm:text-sm">數學刷題奪分班</span>
+            <span class="px-4 py-2 rounded-2xl bg-coralpink-soft border border-coralpink-border text-charcoal font-cute font-bold text-xs sm:text-sm">寒假閱讀素養班</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 專業師資團隊，陪伴每一步成長（原創活頁書籤 × 紙膠帶卡） ==================== -->
+    <section id="teachers" class="bg-paper py-16 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal mb-3">
+            專業師資團隊，陪伴每一步成長
+          </h2>
+          <p class="text-base text-charcoal-muted">
+            站在講台上帶出無數頂尖校系榜單的四大核心教學團隊，親自為一對一學生量身把關。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          <!-- 團隊 1：楊碩數學 -->
+          <article class="relative bg-white rounded-[2rem] border-2 border-slateblue-border shadow-polaroid p-6 pt-8 hover:-translate-y-2 transition-transform flex flex-col justify-between">
+            <div class="washi-tape washi-tape-blue"></div>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-slateblue text-white font-cute font-black text-xs">數學核心團隊</span>
+                <span class="text-2xl">📐</span>
+              </div>
+              <h3 class="font-cute text-2xl font-black text-charcoal mb-3">楊碩數學</h3>
+              <p class="text-sm text-charcoal-muted leading-relaxed mb-5">
+                拒絕死背公式，以 108 課綱螺旋系統串連觀念。搭配「學霸對決」心智圖與「狂練百題」白話詳解，把抽象題目變直覺。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-dashed border-charcoal/15 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-slateblue-soft text-slateblue text-xs font-bold">觀念拆解</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slateblue-soft text-slateblue text-xs font-bold">考前猜題</span>
+            </div>
+          </article>
+
+          <!-- 團隊 2：琦遇英文 -->
+          <article class="relative bg-white rounded-[2rem] border-2 border-coralpink-border shadow-polaroid p-6 pt-8 hover:-translate-y-2 transition-transform flex flex-col justify-between">
+            <div class="washi-tape washi-tape-pink"></div>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-coralpink text-white font-cute font-black text-xs">英文核心團隊</span>
+                <span class="text-2xl">🌍</span>
+              </div>
+              <h3 class="font-cute text-2xl font-black text-charcoal mb-3">琦遇英文</h3>
+              <p class="text-sm text-charcoal-muted leading-relaxed mb-5">
+                善用大表格建立清晰文法架構，結合每週時事新聞閱讀、連貫翻譯與引導式寫作特訓，讓單字與閱讀實力同步飛躍。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-dashed border-charcoal/15 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-coralpink-soft text-coralpink text-xs font-bold">大表格文法</span>
+              <span class="px-2.5 py-1 rounded-lg bg-coralpink-soft text-coralpink text-xs font-bold">時事寫作</span>
+            </div>
+          </article>
+
+          <!-- 團隊 3：陳伶國文 -->
+          <article class="relative bg-white rounded-[2rem] border-2 border-terracotta-border shadow-polaroid p-6 pt-8 hover:-translate-y-2 transition-transform flex flex-col justify-between">
+            <div class="washi-tape washi-tape-terracotta"></div>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-terracotta text-white font-cute font-black text-xs">國文核心團隊</span>
+                <span class="text-2xl">✒️</span>
+              </div>
+              <h3 class="font-cute text-2xl font-black text-charcoal mb-3">陳伶國文</h3>
+              <p class="text-sm text-charcoal-muted leading-relaxed mb-5">
+                以「文史不分家」帶領孩子走進古文現場，深入掌握核心選文與長文素養閱讀策略，培養精準下筆的語文表達力。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-dashed border-charcoal/15 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-terracotta-soft text-terracotta text-xs font-bold">文史脈絡</span>
+              <span class="px-2.5 py-1 rounded-lg bg-terracotta-soft text-terracotta text-xs font-bold">長文素養</span>
+            </div>
+          </article>
+
+          <!-- 團隊 4：楊易自然 -->
+          <article class="relative bg-white rounded-[2rem] border-2 border-mint-border shadow-polaroid p-6 pt-8 hover:-translate-y-2 transition-transform flex flex-col justify-between">
+            <div class="washi-tape washi-tape-mint"></div>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-mint text-white font-cute font-black text-xs">自然核心團隊</span>
+                <span class="text-2xl">🔬</span>
+              </div>
+              <h3 class="font-cute text-2xl font-black text-charcoal mb-3">楊易自然</h3>
+              <p class="text-sm text-charcoal-muted leading-relaxed mb-5">
+                結合真實實驗與生活實例，徹底告別死背課本圖表；更系統傳授「畫圖→找條件→判模型→選公式」五步解題心法。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-dashed border-charcoal/15 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-mint-soft text-mint text-xs font-bold">實驗理解</span>
+              <span class="px-2.5 py-1 rounded-lg bg-mint-soft text-mint text-xs font-bold">五步解題</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 教室環境（4 張拍立得實拍牆） ==================== -->
+    <section id="environment" class="bg-dot-notebook py-16 sm:py-22 border-t-2 border-charcoal/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal">
+            教室環境
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+          <!-- 拍立得 1：一對一.jpg -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid -rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-slateblue-soft">
+              <img src="一對一.jpg" alt="安靜純淨的一對一教學區" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-slateblue-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">🪑</span>
+                <span class="text-[11px] font-bold text-slateblue bg-white px-2.5 py-0.5 rounded-full mb-1">請放 一對一.jpg</span>
+                <p class="text-xs text-charcoal-muted">1對1 專屬授課桌椅與白板</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">安靜純淨的一對一教學區</h3>
+            <p class="text-xs text-charcoal-muted mt-1">國高中專屬空間，專注學習不受打擾。</p>
+          </div>
+
+          <!-- 拍立得 2：自習教室.jpg -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape washi-tape-mint"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-mint-soft">
+              <img src="自習教室.jpg" alt="舒適自習教室與補課區" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-mint-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">📖</span>
+                <span class="text-[11px] font-bold text-mint bg-white px-2.5 py-0.5 rounded-full mb-1">請放 自習教室.jpg</span>
+                <p class="text-xs text-charcoal-muted">明亮自習座位與補課專區</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">舒適自習教室與補課區</h3>
+            <p class="text-xs text-charcoal-muted mt-1">課後直接留下複習，有問題馬上問！</p>
+          </div>
+
+          <!-- 拍立得 3：歡樂吧.jpg -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid -rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape washi-tape-pink"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-coralpink-soft">
+              <img src="歡樂吧.jpg" alt="每日元氣歡樂吧" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-coralpink-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">🍪</span>
+                <span class="text-[11px] font-bold text-coralpink bg-white px-2.5 py-0.5 rounded-full mb-1">請放 歡樂吧.jpg</span>
+                <p class="text-xs text-charcoal-muted">餅乾點心與飲品元氣補給站</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">每日元氣歡樂吧</h3>
+            <p class="text-xs text-charcoal-muted mt-1">放學先補充能量，上課更有精神！</p>
+          </div>
+
+          <!-- 拍立得 4：多元講座.jpg -->
+          <div class="relative bg-white p-3.5 pb-5 rounded-3xl border-2 border-charcoal/10 shadow-polaroid rotate-1 hover:rotate-0 transition-transform">
+            <div class="washi-tape washi-tape-terracotta"></div>
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-terracotta-soft">
+              <img src="多元講座.jpg" alt="多元講座與升學護航" loading="lazy" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full border-2 border-dashed border-terracotta-border rounded-2xl flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-2">🎓</span>
+                <span class="text-[11px] font-bold text-terracotta bg-white px-2.5 py-0.5 rounded-full mb-1">請放 多元講座.jpg</span>
+                <p class="text-xs text-charcoal-muted">升學講座與顧問諮詢實景</p>
+              </div>
+            </div>
+            <h3 class="font-cute font-black text-base text-charcoal mt-3.5">多元講座 ＆ 升學護航</h3>
+            <p class="text-xs text-charcoal-muted mt-1">高一選群、高二選系、高三選填。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. 學生優秀榜單動態畫廊（永不空白無縫輪播） ==================== -->
+    <section id="honors" class="bg-paper py-16 sm:py-24 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center">
+        <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal mb-3">
+          每一份努力，都在這裡綻放光芒 ✨
+        </h2>
+        <p class="text-sm sm:text-base text-charcoal-muted">
+          我們為每位金榜題名的孩子製作專屬榮譽海報，見證他們在景美天龍突破極限的時刻。
+        </p>
+      </div>
+
+      <!-- 無縫動態畫廊軌道 -->
+      <div class="marquee-viewport py-6">
+        <div id="marquee-track" class="marquee-track">
+          <!-- 由下方 JavaScript 動態生成 20 張無縫海報卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. 每週時事・天龍報報專欄（免分類・直接顯示 2 頁 PDF 閱讀書架） ==================== -->
+    <section id="news" class="bg-mustard-soft/45 py-16 sm:py-22 border-y-2 border-charcoal/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+          <div>
+            <h2 class="font-cute text-3xl sm:text-5xl font-black text-charcoal mb-2">
+              每週時事・天龍報報專欄
+            </h2>
+            <p class="text-sm sm:text-base text-charcoal-muted">
+              每週精選 2 篇與學生及大考高度相關的國際時事，點擊下方期刊即可直接翻閱完整 2 頁 PDF！
+            </p>
+          </div>
+
+          <!-- 左右捲動控制 -->
+          <div class="flex items-center gap-2 self-end">
+            <button id="news-prev" aria-label="往左滑動" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/15 hover:border-terracotta hover:text-terracotta font-black flex items-center justify-center transition-colors shadow-sm">←</button>
+            <button id="news-next" aria-label="往右滑動" class="w-10 h-10 rounded-full bg-white border-2 border-charcoal/15 hover:border-terracotta hover:text-terracotta font-black flex items-center justify-center transition-colors shadow-sm">→</button>
+          </div>
+        </div>
+
+        <!-- 水平滑動 PDF 期刊書架 -->
+        <div id="news-slider" class="flex gap-5 overflow-x-auto no-scrollbar pb-4 snap-x snap-mandatory scroll-smooth">
+          <!-- 由下方 JavaScript 動態渲染每週 2 頁 PDF 期刊卡 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10. 常見問題 FAQ ＋ 聯絡與交通位置 ==================== -->
+    <section id="contact" class="bg-paper py-16 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- 左欄：家長常見問題 FAQ -->
+          <div class="lg:col-span-7">
+            <h2 class="font-cute text-3xl sm:text-4xl font-black text-charcoal mb-6">
+              家長最常問的問題
+            </h2>
+            <div class="space-y-3.5" id="faq-list">
+              <!-- FAQ 1 -->
+              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
+                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
+                  <span>Q1：景美天龍的一對一真的完全不綁約嗎？</span>
+                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
+                </button>
+                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
+                  是的！我們不強迫預先買斷數十堂課程，無論是段考前想做短期急救衝刺，或是長期的弱科穩紮穩打，都可以依照孩子實際需求彈性安排堂數。
+                </div>
+              </div>
+
+              <!-- FAQ 2 -->
+              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
+                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
+                  <span>Q2：上課的老師是大學生家教，還是專業補習班老師？</span>
+                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
+                </button>
+                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
+                  全數由景美天龍專業上台老師親授！老師長期深耕國高中課程與 108 課綱命題趨勢，並搭配獨家自編講義授課，品質穩定不流動。
+                </div>
+              </div>
+
+              <!-- FAQ 3 -->
+              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
+                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
+                  <span>Q3：一對一是真正 1 位老師教 1 位學生嗎？</span>
+                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
+                </button>
+                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
+                  完全是 100% 獨立一對一！絕非坊間名為個別指導、實際上卻是 1 對 3 輪流看題的模式，整堂課的每一分鐘都專注在您孩子的學習上。
+                </div>
+              </div>
+
+              <!-- FAQ 4 -->
+              <div class="faq-item bg-white rounded-3xl border-2 border-charcoal/10 overflow-hidden">
+                <button class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-cute font-black text-base sm:text-lg text-charcoal">
+                  <span>Q4：下課後有地方可以繼續複習或寫作業嗎？</span>
+                  <span class="faq-icon text-terracotta text-xl flex-shrink-0 transition-transform">＋</span>
+                </button>
+                <div class="faq-body hidden px-6 pb-5 text-sm text-charcoal-muted leading-relaxed border-t border-dashed border-charcoal/10 pt-3.5">
+                  有的！我們提供安靜單純的國高中專屬自習教室與補課專區，平時也都有駐班輔導老師可以隨時發問，還有每日歡樂吧幫孩子補充體力。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右欄：聯絡資訊卡片（僅保留指定地址與官方 LINE QR Code，無表單） -->
+          <div class="lg:col-span-5 bg-mustard-soft rounded-[2rem] p-7 sm:p-9 border-2 border-mustard shadow-tactile-mustard space-y-6">
+            <div>
+              <h3 class="font-cute text-2xl font-black text-charcoal mb-3">景美天龍文理補習班</h3>
+              <p class="text-sm sm:text-base text-charcoal font-medium flex items-start gap-2">
+                <span class="text-lg">📍</span>
+                <span>臺北市文山區樟新里樟新街 9 號</span>
+              </p>
+            </div>
+
+            <!-- LINE 官方帳號卡片（已直接綁定同層根目錄的 line.jpg） -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-dashed border-linegreen/50 flex items-center gap-4">
+              <div class="w-20 h-20 rounded-2xl overflow-hidden bg-white p-1 flex-shrink-0 border border-mint-border">
+                <img src="line.jpg" alt="景美天龍官方 LINE QR Code" loading="lazy" class="w-full h-full object-contain" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center text-center p-2">
+                  <span class="text-xl">📱</span>
+                  <span class="text-[10px] font-bold text-mint mt-0.5">官方 LINE<br />QR Code</span>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-linegreen/15 text-linegreen-dark font-cute font-black text-xs">最快回覆管道</span>
+                <div class="font-cute font-black text-base text-charcoal">加入官方 LINE 詢問</div>
+                <p class="text-xs text-charcoal-muted">掃描行動條碼或點擊下方按鈕，直接與主任聊聊孩子狀況。</p>
+              </div>
+            </div>
+
+            <!-- 快速聯絡按鈕組 -->
+            <div class="space-y-3">
+              <button onclick="openActionModal('line')" class="w-full py-3.5 rounded-full bg-linegreen hover:bg-linegreen-dark text-white font-cute font-black text-base shadow-sm flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.91 2 10.74c0 2.75 1.45 5.21 3.74 6.84-.16.59-.59 2.13-.68 2.47-.11.42.15.41.32.3.13-.09 2.09-1.42 2.94-2 .54.08 1.1.12 1.68.12 5.52 0 10-3.91 10-8.73S17.52 2 12 2z"/></svg>
+                LINE 諮詢一對一
+              </button>
+              <div class="grid grid-cols-2 gap-3">
+                <button onclick="openActionModal('call')" class="py-3 rounded-full bg-white hover:bg-terracotta-soft text-charcoal border-2 border-charcoal/15 font-cute font-bold text-sm transition-colors">
+                  📞 來電洽詢
+                </button>
+                <a href="https://maps.google.com/?q=臺北市文山區樟新里樟新街9號" target="_blank" rel="noopener noreferrer" class="py-3 rounded-full bg-white hover:bg-terracotta-soft text-charcoal border-2 border-charcoal/15 font-cute font-bold text-sm text-center transition-colors">
+                  🗺️ 開啟地圖
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 11. 頁尾（無引號，指定結語） ==================== -->
+  <footer class="bg-charcoal text-paper/85 py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <p class="font-cute text-lg sm:text-2xl font-black text-mustard tracking-wide">
+        景美天龍溫馨大家庭陪你把每一步走穩、走遠。
+      </p>
+      <div class="text-xs sm:text-sm text-paper/65 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+        <span>景美天龍文理短期補習班</span>
+        <span class="hidden sm:inline">・</span>
+        <span>臺北市文山區樟新里樟新街 9 號</span>
+        <span class="hidden sm:inline">・</span>
+        <span>© 2026 Jingmei Tianlong. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 通用互動彈窗（LINE / 電話） ==================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-paper rounded-[2rem] border-2 border-charcoal/15 max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal()" aria-label="關閉視窗" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-charcoal/15 hover:bg-terracotta hover:text-white font-bold flex items-center justify-center transition-colors">✕</button>
+      <div id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-mustard-soft text-terracotta font-cute font-black text-xs mb-3"></div>
+      <h3 id="modal-title" class="font-cute text-2xl font-black text-charcoal mb-3 pr-8"></h3>
+      <div id="modal-body" class="text-sm sm:text-base text-charcoal-muted leading-relaxed space-y-3 mb-6"></div>
+      <button onclick="closeModal()" class="w-full py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-cute font-black text-base transition-colors">
+        我知道了
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 天龍報報 2 頁 PDF 專屬閱讀彈窗 ==================== -->
+  <div id="pdf-modal" class="hidden fixed inset-0 z-50 bg-charcoal/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-paper rounded-[1.8rem] border-2 border-charcoal/20 max-w-4xl w-full h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- 彈窗頂部工具列 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 bg-white border-b-2 border-charcoal/10">
+        <div class="min-w-0">
+          <h3 id="pdf-modal-title" class="font-cute text-lg sm:text-xl font-black text-charcoal truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdf-open-new" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-white font-cute font-bold text-xs sm:text-sm transition-colors">
+            ↗ 新分頁看完整 2 頁
+          </a>
+          <a id="pdf-download-btn" href="#" download class="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-mustard-soft hover:bg-mustard text-charcoal border border-mustard font-cute font-bold text-xs sm:text-sm transition-colors">
+            ⬇ 下載 PDF
+          </a>
+          <button onclick="closePdfModal()" aria-label="關閉 PDF 視窗" class="w-9 h-9 rounded-full bg-paper border border-charcoal/15 hover:bg-charcoal hover:text-white font-bold flex items-center justify-center transition-colors">✕</button>
+        </div>
+      </div>
+
+      <!-- PDF 內嵌預覽區（桌機可直接上下捲動翻閱第 1～2 頁） -->
+      <div class="flex-1 bg-[#E9E4DC] relative">
+        <iframe id="pdf-iframe" src="" title="天龍報報 PDF 預覽" class="w-full h-full border-0"></iframe>
+      </div>
+
+      <!-- 手機瀏覽器貼心提示列 -->
+      <div class="px-4 py-2.5 bg-mustard-soft/70 border-t border-charcoal/10 text-center text-xs text-charcoal-muted">
+        📱 若使用手機或 LINE 瀏覽器無法上下滑動第 2 頁，請點上方「<strong>↗ 新分頁看完整 2 頁</strong>」即可順暢閱讀！
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 互動腳本 ==================== -->
+  <script>
+    // ==================== 【上線前只要改這裡】聯絡資訊設定 ====================
+    const SITE_CONFIG = {
+      lineUrl: 'https://line.me/ti/p/nzyn3LD2FN',
+      phone: '02-8661-5550',
+      facebookUrl: 'https://www.facebook.com/Jingmeitianlong/?locale=zh_TW'
+    };
+
+    // ==================== 1. 手機選單與 Hero 漂浮視差 ====================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    const heroSection = document.getElementById('hero-section');
+    const parallaxEls = document.querySelectorAll('.parallax-doodle');
+    if (heroSection && parallaxEls.length) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const normX = (e.clientX - rect.left) / rect.width - 0.5;
+        const normY = (e.clientY - rect.top) / rect.height - 0.5;
+        parallaxEls.forEach((el) => {
+          const speed = Number(el.dataset.speed || 12);
+          el.style.transform = `translate3d(${(normX * speed).toFixed(1)}px, ${(normY * speed).toFixed(1)}px, 0)`;
+        });
+      });
+    }
+
+    // ==================== 2. 學生優秀榜單動態畫廊（免資料夾，已綁定 10 張真實海報檔名） ====================
+    const honorList = [
+      {
+        posterImg: '1795932230271.jpg',
+        badge: '1%',
+        school: '永平高中',
+        name: '蔡昱辰',
+        uni: '國立臺灣大學',
+        dept: '醫學檢驗暨生物科技學系',
+        theme: 'from-[#E0F2FE] via-white to-[#FEF3C7]',
+        accent: 'bg-slateblue text-white',
+        border: 'border-slateblue-border'
+      },
+      {
+        posterImg: '1795932230309.jpg',
+        badge: '5%',
+        school: '新店高中',
+        name: '許宇倫',
+        uni: '高雄醫學大學',
+        dept: '醫務管理暨醫療資訊學系',
+        theme: 'from-[#E0F2FE] via-white to-[#FFEDD5]',
+        accent: 'bg-terracotta text-white',
+        border: 'border-terracotta-border'
+      },
+      {
+        posterImg: '1795932243867.jpg',
+        badge: '狂賀',
+        school: '景美女中',
+        name: '丁若勻',
+        uni: '國立中正大學',
+        dept: '紫荊不分系學士學位學程',
+        theme: 'from-[#DCFCE7] via-white to-[#FEF9C3]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      },
+      {
+        posterImg: '1795932230202.jpg',
+        badge: '5%',
+        school: '景美女中',
+        name: '劉奐甄',
+        uni: '國立中山大學',
+        dept: '政治經濟學系',
+        theme: 'from-[#E0F2FE] via-white to-[#FCE7F3]',
+        accent: 'bg-coralpink text-white',
+        border: 'border-coralpink-border'
+      },
+      {
+        posterImg: '1795932230333.jpg',
+        badge: '9%',
+        school: '永平高中',
+        name: '蔡博宇',
+        uni: '國立政治大學',
+        dept: '傳播學院大一大二不分系',
+        theme: 'from-[#E0F2FE] via-white to-[#FEF3C7]',
+        accent: 'bg-slateblue text-white',
+        border: 'border-slateblue-border'
+      },
+      {
+        posterImg: '1795932230360.jpg',
+        badge: '4%',
+        school: '景美女中',
+        name: '林妍樺',
+        uni: '臺北醫學大學',
+        dept: '保健營養學系',
+        theme: 'from-[#FFEDD5] via-white to-[#E0F2FE]',
+        accent: 'bg-terracotta text-white',
+        border: 'border-terracotta-border'
+      },
+      {
+        posterImg: '1795932230385.jpg',
+        badge: '1%',
+        school: '安康高中',
+        name: '柯協得',
+        uni: '國立政治大學',
+        dept: '傳播學院大一大二不分系',
+        theme: 'from-[#FEF3C7] via-white to-[#E0F2FE]',
+        accent: 'bg-mustard text-charcoal',
+        border: 'border-mustard-border'
+      },
+      {
+        posterImg: '1795932230409.jpg',
+        badge: '狂賀',
+        school: '大安高工',
+        name: '陳惟中',
+        uni: '國立臺灣海洋大學',
+        dept: '航運管理學系',
+        theme: 'from-[#DCFCE7] via-white to-[#FEF9C3]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      },
+      {
+        posterImg: '1795932230431.jpg',
+        badge: '狂賀',
+        school: '成淵高中',
+        name: '林淵孺',
+        uni: '國立政治大學',
+        dept: '地政學系',
+        theme: 'from-[#DCFCE7] via-white to-[#E0F2FE]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      },
+      {
+        posterImg: '1795932230464.jpg',
+        badge: '狂賀',
+        school: '和平高中',
+        name: '林育磊',
+        uni: '國立中央大學',
+        dept: '數學系',
+        theme: 'from-[#DCFCE7] via-white to-[#FEF3C7]',
+        accent: 'bg-mint text-white',
+        border: 'border-mint-border'
+      }
+    ];
+
+    const marqueeTrack = document.getElementById('marquee-track');
+    if (marqueeTrack) {
+      const renderHonorCard = (item, idx) => `
+        <article class="group relative w-[240px] sm:w-[260px] flex-shrink-0 rounded-[1.8rem] bg-gradient-to-b ${item.theme} border-2 ${item.border} shadow-polaroid hover:-translate-y-2 hover:scale-[1.03] transition-all duration-300 flex flex-col">
+          <div class="washi-tape ${idx % 3 === 0 ? '' : idx % 3 === 1 ? 'washi-tape-blue' : 'washi-tape-pink'}"></div>
+          <img
+            src="${item.posterImg}"
+            alt="狂賀 ${item.school} ${item.name} 錄取 ${item.uni} ${item.dept}"
+            loading="lazy"
+            class="w-full aspect-[3/4] object-cover rounded-[1.65rem]"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden p-5 aspect-[3/4] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-cute font-black ${item.accent}">${item.badge}</span>
+              <span class="text-xs font-bold text-charcoal-muted">${item.school}</span>
+            </div>
+            <div class="text-center my-auto space-y-2">
+              <div class="font-cute text-3xl font-black text-terracotta">狂賀</div>
+              <div class="font-cute text-2xl font-black text-charcoal">${item.name}</div>
+              <div class="text-xs font-bold text-charcoal-muted">錄取</div>
+              <div class="font-cute text-xl font-black text-terracotta-dark">${item.uni}</div>
+              <div class="text-sm font-bold text-charcoal">${item.dept}</div>
+            </div>
+            <div class="text-center text-[11px] font-bold text-charcoal/50 pt-2 border-t border-dashed border-charcoal/15">
+              楊碩數學 × 琦遇英文 的驕傲
+            </div>
+          </div>
+        </article>
+      `;
+
+      const singleSetHTML = honorList.map((item, idx) => renderHonorCard(item, idx)).join('');
+      // 10 張一組複製兩組共 20 張，寬螢幕下無縫銜接、永不出現空白
+      marqueeTrack.innerHTML = singleSetHTML + singleSetHTML;
+    }
+
+    // ==================== 3. 每週時事・天龍報報專欄（免分類、免日期・直接顯示 PDF 第 1 頁預覽圖！） ====================
+    // 每週更新只要把 PDF 拖進 GitHub，再在這裡最上方複製新增一組即可
+    const newsPdfList = [
+      {
+        title: '天龍報報1151130',
+        pdfFile: '天龍報報1151130.pdf'
+      },
+      {
+        title: '天龍報報1151122',
+        pdfFile: '天龍報報1151122.pdf'
+      },
+      {
+        title: '天龍報報1151114',
+        pdfFile: '天龍報報1151114.pdf'
+      },
+      {
+        title: '天龍報報1151025',
+        pdfFile: '天龍報報1151025.pdf'
+      }
+    ];
+
+    const newsSlider = document.getElementById('news-slider');
+    if (newsSlider) {
+      const accentBorders = [
+        'border-terracotta-border hover:border-terracotta',
+        'border-slateblue-border hover:border-slateblue',
+        'border-mint-border hover:border-mint',
+        'border-coralpink-border hover:border-coralpink'
+      ];
+
+      newsSlider.innerHTML = newsPdfList.map((item, idx) => `
+        <article onclick="openPdfModal(${idx})" class="group cursor-pointer snap-start flex-shrink-0 w-[260px] sm:w-[285px] bg-white rounded-[1.8rem] p-4 border-2 ${accentBorders[idx % accentBorders.length]} shadow-sm hover:-translate-y-1.5 hover:shadow-polaroid transition-all flex flex-col justify-between">
+          <!-- PDF 第 1 頁真實預覽區（A4 比例） -->
+          <div class="relative aspect-[210/297] w-full rounded-2xl bg-paper border border-charcoal/10 overflow-hidden mb-3.5 flex items-center justify-center">
+            <canvas id="pdf-thumb-${idx}" class="w-full h-full object-cover hidden"></canvas>
+            <!-- 載入中／找不到檔案時的優雅備援畫面 -->
+            <div id="pdf-fallback-${idx}" class="flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-3xl mb-2">📄</span>
+              <span class="text-xs font-cute font-bold text-charcoal-muted">載入 PDF 預覽中...</span>
+              <span class="text-[11px] text-charcoal/45 mt-1 break-all">${item.pdfFile}</span>
+            </div>
+            <!-- 右下角懸停放大標籤 -->
+            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[11px] font-cute font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+              點我看完整 2 頁
+            </span>
+          </div>
+
+          <div>
+            <h3 class="font-cute text-lg font-black text-charcoal leading-snug mb-2.5 truncate">${item.title}</h3>
+            <div class="pt-2.5 border-t border-dashed border-charcoal/15 flex items-center justify-between text-xs sm:text-sm font-cute font-black text-terracotta">
+              <span>點擊開啟閱讀</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // 使用 PDF.js 自動把每份 PDF 的第 1 頁繪製到卡片預覽框中
+      async function renderPdfThumbnails() {
+        if (typeof pdfjsLib === 'undefined') return;
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        for (let idx = 0; idx < newsPdfList.length; idx++) {
+          const item = newsPdfList[idx];
+          const canvas = document.getElementById(`pdf-thumb-${idx}`);
+          const fallback = document.getElementById(`pdf-fallback-${idx}`);
+          if (!canvas) continue;
+
+          try {
+            const loadingTask = pdfjsLib.getDocument(encodeURI(item.pdfFile));
+            const pdf = await loadingTask.promise;
+            const page = await pdf.getPage(1);
+            const viewport = page.getViewport({ scale: 1.2 });
+            const ctx = canvas.getContext('2d');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            canvas.classList.remove('hidden');
+            if (fallback) fallback.classList.add('hidden');
+          } catch (err) {
+            if (fallback) {
+              fallback.innerHTML = `
+                <span class="text-3xl mb-2">📰</span>
+                <span class="text-xs font-cute font-black text-terracotta">點擊閱讀 2 頁 PDF</span>
+                <span class="text-[11px] text-charcoal/45 mt-1 break-all">${item.pdfFile}</span>
+              `;
+            }
+          }
+        }
+      }
+
+      renderPdfThumbnails();
+    }
+
+    const newsPrev = document.getElementById('news-prev');
+    const newsNext = document.getElementById('news-next');
+    if (newsPrev && newsNext && newsSlider) {
+      newsPrev.addEventListener('click', () => newsSlider.scrollBy({ left: -320, behavior: 'smooth' }));
+      newsNext.addEventListener('click', () => newsSlider.scrollBy({ left: 320, behavior: 'smooth' }));
+    }
+
+    // ==================== 4. PDF 專屬閱讀彈窗控制 ====================
+    const pdfModal = document.getElementById('pdf-modal');
+    const pdfModalTitle = document.getElementById('pdf-modal-title');
+    const pdfIframe = document.getElementById('pdf-iframe');
+    const pdfOpenNew = document.getElementById('pdf-open-new');
+    const pdfDownloadBtn = document.getElementById('pdf-download-btn');
+
+    function openPdfModal(idx) {
+      const item = newsPdfList[idx];
+      if (!item || !pdfModal) return;
+      const safeUrl = encodeURI(item.pdfFile);
+      pdfModalTitle.textContent = item.title;
+      pdfIframe.src = `${safeUrl}#view=FitH`;
+      pdfOpenNew.href = safeUrl;
+      pdfDownloadBtn.href = safeUrl;
+      pdfModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePdfModal() {
+      if (!pdfModal) return;
+      pdfModal.classList.add('hidden');
+      pdfIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    if (pdfModal) {
+      pdfModal.addEventListener('click', (e) => {
+        if (e.target === pdfModal) closePdfModal();
+      });
+    }
+
+    // ==================== 5. FAQ 展開收合 ====================
+    document.querySelectorAll('.faq-item').forEach((item) => {
+      const btn = item.querySelector('.faq-trigger');
+      const body = item.querySelector('.faq-body');
+      const icon = item.querySelector('.faq-icon');
+      if (btn && body && icon) {
+        btn.addEventListener('click', () => {
+          const isOpen = !body.classList.contains('hidden');
+          body.classList.toggle('hidden');
+          icon.textContent = isOpen ? '＋' : '－';
+        });
+      }
+    });
+
+    // ==================== 6. 通用互動彈窗（LINE / 電話） ====================
+    const modal = document.getElementById('custom-modal');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    function openActionModal(type, customMsg = '') {
+      if (type === 'line' && SITE_CONFIG.lineUrl) {
+        window.open(SITE_CONFIG.lineUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (type === 'call' && SITE_CONFIG.phone) {
+        window.location.href = `tel:${SITE_CONFIG.phone.replace(/[^0-9+]/g, '')}`;
+        return;
+      }
+      if (!modal) return;
+      if (type === 'line') {
+        modalBadge.textContent = '💬 LINE 官方帳號';
+        modalTitle.textContent = '加入景美天龍官方 LINE';
+        modalBody.innerHTML = `
+          ${customMsg ? `<p class="font-bold text-terracotta bg-terracotta-soft px-4 py-2.5 rounded-2xl">${customMsg}</p>` : ''}
+          <p>歡迎掃描頁面下方官方 LINE QR Code，或直接私訊告訴我們孩子目前的年級與想加強的科目，主任將親自為您規劃！</p>
+          <p class="text-xs text-charcoal/50">※ 提醒：在程式碼最下方的 <code>SITE_CONFIG.lineUrl</code> 填入您的官方 LINE 網址後，點擊此按鈕就會直接跳轉。</p>
+        `;
+      } else {
+        modalBadge.textContent = '📞 電話洽詢';
+        modalTitle.textContent = '歡迎來電洽詢景美天龍';
+        modalBody.innerHTML = `
+          <p>地址：臺北市文山區樟新里樟新街 9 號</p>
+          <p>歡迎洽詢國高中 100% 真一對一不綁約課程與免費學情諮詢。</p>
+          <p class="text-xs text-charcoal/50">※ 提醒：在程式碼最下方的 <code>SITE_CONFIG.phone</code> 填入補習班電話後，點擊即可一鍵撥號。</p>
+        `;
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modal && !modal.classList.contains('hidden')) closeModal();
+        if (pdfModal && !pdfModal.classList.contains('hidden')) closePdfModal();
+      }
+    });
+  </script>
+</body>
 </html>
